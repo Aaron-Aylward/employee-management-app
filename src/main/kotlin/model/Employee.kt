@@ -1,3 +1,18 @@
 package model
 
-data class Employee()
+data class Employee(
+    var id: Int,
+    var firstName: String,
+    var lastName: String,
+    var email: String,
+    var specialization: String,
+    var salary: Double,
+    var onLeave: Boolean,
+    var hoursWorked: Int
+)
+
+{
+    override fun toString(): String {
+        return "Employee(id=$id, firstName='$firstName', lastName='$lastName', email='$email', specialization='$specialization')"
+    }
+}

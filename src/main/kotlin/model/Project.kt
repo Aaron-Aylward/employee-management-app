@@ -1,3 +1,15 @@
 package model
 
-data class Project()
+data class Project(
+    var projectId: Int,
+    var name: String,
+    var description: String,
+    var active: Boolean,
+    var complete: Boolean
+)
+
+{
+    override fun toString(): String {
+        return "Project(name='$name', description='$description', active=$active)"
+    }
+}
