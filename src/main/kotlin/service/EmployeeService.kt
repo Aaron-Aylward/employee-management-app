@@ -23,10 +23,13 @@ class EmployeeService {
         return employees.toString()
     }
 
+    fun deleteEmployee(id: Int): Boolean = employees.removeIf { it.id == id }
+
     fun getEmployeesBySpecialization(specialization: String) = employees.filter { it.specialization.contains(specialization, ignoreCase = true) }
 
-    fun calculatePay(employee: Employee): Double {
-        return (employee.hoursWorked * employee.hoursWorked.toDouble())
+    fun calculatePay(employee: Employee): String {
+        val pay = (employee.hoursWorked.toDouble() * employee.salary)
+        return pay.toString().format("%.2f", pay)
     }
 
     fun toggleLeave(employee: Employee) {
