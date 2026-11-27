@@ -22,6 +22,18 @@ class ProjectService {
         return projects.toString()
     }
 
+    fun deleteProject(id: Int): Boolean = projects.removeIf { it.projectId == id }
+
+    fun deleteNoLambda(id: Int): Boolean {
+        for (projects in projects) {
+            if (projects.projectId == id) {
+                this.projects.remove(projects)
+                return true
+            }
+        }
+        return false
+    }
+
     fun toggleActiveProject(project: Project) {
         if (project.active == true) {
             project.active = false

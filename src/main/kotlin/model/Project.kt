@@ -5,7 +5,8 @@ data class Project(
     var name: String,
     var description: String,
     var active: Boolean,
-    var complete: Boolean
+    var complete: Boolean,
+    var estCompleteTime: Double
 )
 
 {
