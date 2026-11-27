@@ -1,3 +1,4 @@
+import io.github.oshai.kotlinlogging.KotlinLogging
 import model.Employee
 import model.Project
 import service.ProjectService
@@ -6,7 +7,10 @@ import utils.readNextString
 import utils.readNextInt
 import utils.readNextBoolean
 
-class Main {
+class Main {}
+
+fun main() {
+    runMenu()
 }
 
 fun mainMenu():Int {
