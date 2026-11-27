@@ -5,9 +5,14 @@ import service.ProjectService
 import service.EmployeeService
 import utils.readNextString
 import utils.readNextInt
+import persistence.XMLSerializer
 import utils.readNextBoolean
+import java.io.File
 
 class Main {}
+
+val employeeService = EmployeeService(XMLSerializer(File("employees.xml")))
+val projectService = ProjectService(XMLSerializer(File("projects.xml")))
 
 fun main() {
     runMenu()
@@ -41,3 +46,11 @@ fun runMenu() {
     } while (input != 0)
 }
 
+fun save() {
+    try {
+        employeeService.store()
+        projectService.store()
+    } catch (e: Exception) {
+        System.err.println("Error writing to file: $e")
+    }
+}

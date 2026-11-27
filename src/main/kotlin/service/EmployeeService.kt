@@ -1,8 +1,11 @@
 package service
 
+import persistence.Serializer
 import model.Employee
 
-class EmployeeService {
+class EmployeeService (serializerType: Serializer, ) {
+    private var serializer: Serializer = serializerType
+
 
     private var employees = ArrayList<Employee>()
 
@@ -47,5 +50,16 @@ class EmployeeService {
         employee.hoursWorked = hoursWorked
         employee.salary = salary
     }
-}
 
+    fun load() {
+        val array = serializer.read(Array<Employee>::class.java)
+        employees = array.toCollection(ArrayList())
+
+        lastId = (employees.maxOfOrNull { it.id } ?: -1) + 1
+    }
+
+    // @Throws(Exception::class)
+    fun store() {
+        serializer.write(employees)
+    }
+}
