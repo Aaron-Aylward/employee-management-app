@@ -35,14 +35,19 @@ class EmployeeService (serializerType: Serializer, ) {
         return pay.toString().format("%.2f", pay)
     }
 
-    fun toggleLeave(employee: Employee) {
-        if (employee.onLeave == true) {
-            employee.onLeave = false
-            println("${employee.firstName} ${employee.lastName} is now on leave")
-        } else {
-            employee.onLeave = true
-            println("${employee.firstName} ${employee.lastName} has returned from leave")
+    fun toggleLeave(id: Int): Boolean {
+        for (employee in employees) {
+            if (employee.id == id && employee.onLeave == true) {
+                employee.onLeave = false
+                print("Employee Returned From Leave")
+                return true
+            } else if (employee.id == id && employee.onLeave == false) {
+                employee.onLeave = true
+                print("Employee Now On Leave")
+                return true
+            }
         }
+        return false
     }
 
     fun updateEmployee(employee: Employee, salary: Double, hoursWorked: Int, specialization: String) {
