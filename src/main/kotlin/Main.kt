@@ -22,7 +22,7 @@ fun main() {
 }
 
 fun mainMenu():Int {
-    print(
+    println(
         """
         > ----------------------------------
         > | Employee Management App         |
@@ -39,6 +39,7 @@ fun mainMenu():Int {
         > | 9) Mark Project Complete        |
         > | 10) Add Employee to Project     |
         > | 11) List All Project Assignments|
+        > | 12) Calculate Completion Time   |
         > -----------------------------------
         > | 98) Save                        |
         > | 99) Load                        |
@@ -66,6 +67,7 @@ fun runMenu() {
         9 -> completeProject()
         10 -> addProjectAssignment()
         11 -> getProjectAssignments()
+        12 -> calculateCompletionTime()
         98 -> save()
         99 -> load()
         }
@@ -121,8 +123,8 @@ fun addProject() {
     val name: String = readNextString()
     print("Project Description:")
     val description: String = readNextString()
-    val active: Boolean = true
-    val completed: Boolean = false
+    val active = true
+    val completed = false
     print("Estimated completion time (in months):")
     val estCompleteTime: Double = readNextDouble()
 
@@ -170,7 +172,22 @@ fun addProjectAssignment() {
 fun getProjectAssignments() {
     print("Project Id to get assignments from:")
     val projectId = readNextInt()
-    assignmentService.getProjectAssignment(projectId)
+    println(assignmentService.getProjectAssignment(projectId).toString())
+}
+
+fun calculateCompletionTime() {
+    print("Project ID to calculate:")
+    val projectId = readNextInt()
+
+    val projectTime: Double = projectService.getCompletionTime(projectId)
+    val assignmentTime: Double = assignmentService.calculateCompletionTime(projectId) ?: 0.0
+
+    if (assignmentTime > 0.0) {
+        val result: Double = projectTime / assignmentTime
+        println("Estimated completion time: $result months")
+    } else {
+        println("No employees assigned to this project.")
+    }
 }
 
 fun save() {

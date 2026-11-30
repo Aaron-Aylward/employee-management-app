@@ -7,7 +7,7 @@ class ProjectAssignmentService (serializerType: Serializer) {
     private var serializer: Serializer = serializerType
     private var projectAssignment = ArrayList<ProjectAssignment>()
 
-    fun assignProject( employeeId: Int, projectId: Int,): Boolean {
+    fun assignProject( employeeId: Int, projectId: Int): Boolean {
         if(projectAssignment.any { it.employeeId == employeeId && it.projectId == projectId }) {
             return false
         }
@@ -24,6 +24,21 @@ class ProjectAssignmentService (serializerType: Serializer) {
             }
         }
         return projectAssignmentList
+    }
+
+    fun calculateCompletionTime (id: Int): Double? {
+        var count = 0
+
+        for (projectAssignment in projectAssignment) {
+            if (projectAssignment.projectId == id) {
+                count ++
+            }
+        }
+        return if (count == 0) {
+            null
+        } else {
+            count.toDouble()
+        }
     }
 
     fun load() {
