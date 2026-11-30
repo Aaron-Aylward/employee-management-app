@@ -36,20 +36,31 @@ class ProjectService (serializerType: Serializer, ) {
         return false
     }
 
-    fun toggleActiveProject(project: Project) {
-        if (project.active == true) {
-            project.active = false
-            println("${project.name} is now marked not active")
-        } else {
-            project.active = true
-            println("${project.name} is now marked active")
+    fun toggleActive(id: Int): Boolean {
+        for (project in projects) {
+            if (project.projectId == id && project.active == true) {
+                project.active = false
+                print("Project is now inactive")
+                return true
+            } else if (project.projectId == id && project.active == false) {
+                project.active = true
+                print("Project is now active")
+                return true
+            }
         }
+        return false
     }
 
-    fun completeProject(project: Project) {
-        project.complete = true
-        project.active = false
-        println("${project.name} is now marked complete")
+
+    fun completeProject(id: Int): Boolean {
+        for (projects in projects) {
+            if (projects.projectId == id && projects.complete == false) {
+                projects.complete = true
+                print("Project is now complete")
+                return true
+            }
+        }
+        return false
     }
 
     fun load() {

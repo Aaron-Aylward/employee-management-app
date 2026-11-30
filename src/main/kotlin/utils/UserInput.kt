@@ -17,6 +17,18 @@ fun readNextString(prompt: String = ""): String {
     return readln()
 }
 
+fun readNextDouble(prompt: String = ""): Double {
+    while (true){
+        print(prompt)
+
+        val value = readln().trim().toDoubleOrNull()
+        if (value != null) {
+            return value
+        }
+        println("Please enter a valid double")
+    }
+}
+
 fun readNextBoolean(prompt: String = ""): Boolean {
     print(prompt)
     return when (readNextString().lowercase()) {
