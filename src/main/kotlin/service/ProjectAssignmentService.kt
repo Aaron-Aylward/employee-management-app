@@ -26,6 +26,19 @@ class ProjectAssignmentService (serializerType: Serializer) {
         return projectAssignmentList
     }
 
+    fun removeFromProject(employeeId: Int, projectId: Int): Boolean {
+        val projectAssignmentList = ArrayList<ProjectAssignment>()
+        for (projectAssignment in projectAssignment) {
+            if (projectAssignment.projectId == projectId && projectAssignment.employeeId == employeeId) {
+                projectAssignmentList.removeAt(projectAssignment.employeeId)
+                println("Employee Removed Succesfully")
+                return true
+            }
+        }
+        println("Project or employee was not found")
+        return false
+    }
+
     fun calculateCompletionTime (id: Int): Double? {
         var count = 0
 

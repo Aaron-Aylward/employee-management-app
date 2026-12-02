@@ -30,18 +30,22 @@ class EmployeeService (serializerType: Serializer, ) {
 
     fun getEmployeesBySpecialization(specialization: String) = employees.filter { it.specialization.contains(specialization, ignoreCase = true) }
 
-    fun calculatePay(employee: Employee): String {
-        val pay = (employee.hoursWorked.toDouble() * employee.salary)
-        return pay.toString().format("%.2f", pay)
+    fun calculatePay(id: Int): String {
+        for (employee in employees) {
+            if (employee.id == id) {
+                val pay = (employee.hoursWorked.toDouble() * employee.salary)
+                return pay.toString().format("%.2f", pay)}
+        }
+        return "Employee Not Found"
     }
 
     fun toggleLeave(id: Int): Boolean {
         for (employee in employees) {
-            if (employee.id == id && employee.onLeave == true) {
+            if (employee.id == id && employee.onLeave) {
                 employee.onLeave = false
                 print("Employee Returned From Leave")
                 return true
-            } else if (employee.id == id && employee.onLeave == false) {
+            } else if (employee.id == id) {
                 employee.onLeave = true
                 print("Employee Now On Leave")
                 return true
@@ -50,10 +54,14 @@ class EmployeeService (serializerType: Serializer, ) {
         return false
     }
 
-    fun updateEmployee(employee: Employee, salary: Double, hoursWorked: Int, specialization: String) {
-        employee.specialization = specialization
-        employee.hoursWorked = hoursWorked
-        employee.salary = salary
+    fun updateEmployee(id: Int, salary: Double, hoursWorked: Int, specialization: String) {
+        for (employee in employees) {
+            if (employee.id == id) {
+                employee.specialization = specialization
+                employee.hoursWorked = hoursWorked
+                employee.salary = salary
+            }
+        }
     }
 
     fun load() {
