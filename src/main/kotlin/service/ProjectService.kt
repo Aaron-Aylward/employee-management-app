@@ -32,42 +32,24 @@ class ProjectService (serializerType: Serializer, ) {
 
     fun deleteProject(id: Int): Boolean = projects.removeIf { it.projectId == id }
 
-    fun deleteNoLambda(id: Int): Boolean {
-        for (projects in projects) {
-            if (projects.projectId == id) {
-                this.projects.remove(projects)
-                return true
-            }
-        }
-        return false
-    }
-
-    fun toggleActive(id: Int): Boolean {
-        for (project in projects) {
-            if (project.projectId == id && project.active) {
-                project.active = false
-                print("Project is now inactive")
-                return true
-            } else if (project.projectId == id) {
-                project.active = true
+    fun toggleActive(id: Int): Boolean =
+        projects.find { it.projectId == id }?.let {
+            it.active = !it.active
+            if (it.active) {
                 print("Project is now active")
-                return true
+            } else {
+                print("Project is now inactive")
             }
-        }
-        return false
-    }
+            true
+        } ?: false
 
 
-    fun completeProject(id: Int): Boolean {
-        for (projects in projects) {
-            if (projects.projectId == id && !projects.complete) {
-                projects.complete = true
-                print("Project is now complete")
-                return true
-            }
-        }
-        return false
-    }
+    fun completeProject(id: Int): Boolean =
+        projects.find { it.projectId == id && !it.complete }?.let {
+            it.complete = true
+            print("Project is now complete")
+            true
+        } ?: false
 
     fun load() {
         val array = serializer.read(Array<Project>::class.java)

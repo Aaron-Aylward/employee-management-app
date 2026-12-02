@@ -15,44 +15,23 @@ class ProjectAssignmentService (serializerType: Serializer) {
         return true
     }
 
-    fun getProjectAssignment(projectId: Int): List<Int> {
-        val projectAssignmentList = ArrayList<Int>()
-
-        for (projectAssignment in projectAssignment) {
-            if (projectAssignment.projectId == projectId) {
-                projectAssignmentList.add(projectAssignment.employeeId)
-            }
-        }
-        return projectAssignmentList
-    }
+    fun getProjectAssignment(projectId: Int): List<Int> =
+        projectAssignment
+            .filter { it.projectId == projectId }
+            .map { it.employeeId }
 
     fun removeFromProject(employeeId: Int, projectId: Int): Boolean {
-        val projectAssignmentList = ArrayList<ProjectAssignment>()
-        for (projectAssignment in projectAssignment) {
-            if (projectAssignment.projectId == projectId && projectAssignment.employeeId == employeeId) {
-                projectAssignmentList.removeAt(projectAssignment.employeeId)
-                println("Employee Removed Succesfully")
-                return true
-            }
+        val removed = projectAssignment.removeIf {
+            it.employeeId == employeeId && it.projectId == projectId
         }
-        println("Project or employee was not found")
-        return false
+
+        println(if (removed) "Employee Removed Successfully" else "Project or employee was not found")
+
+        return removed
     }
 
-    fun calculateCompletionTime (id: Int): Double? {
-        var count = 0
-
-        for (projectAssignment in projectAssignment) {
-            if (projectAssignment.projectId == id) {
-                count ++
-            }
-        }
-        return if (count == 0) {
-            null
-        } else {
-            count.toDouble()
-        }
-    }
+    fun calculateCompletionTime(id: Int): Int =
+        projectAssignment.count { it.projectId == id }
 
     fun load() {
         val array = serializer.read(Array<ProjectAssignment>::class.java)

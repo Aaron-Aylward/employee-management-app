@@ -18,49 +18,37 @@ class EmployeeService (serializerType: Serializer, ) {
         employees.add(employee)
     }
 
-    fun getEmployees(): List<Employee> {
-        return employees
-    }
+    fun getEmployees(): List<Employee> = employees
 
-    fun employeesToString(): String {
-        return employees.toString()
-    }
+    fun employeesToString(): String =  employees.toString()
 
     fun deleteEmployee(id: Int): Boolean = employees.removeIf { it.id == id }
 
     fun getEmployeesBySpecialization(specialization: String) = employees.filter { it.specialization.contains(specialization, ignoreCase = true) }
 
-    fun calculatePay(id: Int): String {
-        for (employee in employees) {
-            if (employee.id == id) {
-                val pay = (employee.hoursWorked.toDouble() * employee.salary)
-                return pay.toString().format("%.2f", pay)}
-        }
-        return "Employee Not Found"
-    }
+    fun calculatePay(id: Int): String =
+        employees.find { it.id == id }?.let {
+            "%.2f".format(it.hoursWorked * it.salary)
+        } ?: "Employee Not Found"
 
-    fun toggleLeave(id: Int): Boolean {
-        for (employee in employees) {
-            if (employee.id == id && employee.onLeave) {
-                employee.onLeave = false
-                print("Employee Returned From Leave")
-                return true
-            } else if (employee.id == id) {
-                employee.onLeave = true
+    fun toggleLeave(id: Int): Boolean =
+        employees.find { it.id == id }?.let {
+            it.onLeave = !it.onLeave
+
+            if (it.onLeave) {
                 print("Employee Now On Leave")
-                return true
+            } else {
+                print("Employee Returned From Leave")
             }
-        }
-        return false
-    }
+
+            true
+        } ?: false
 
     fun updateEmployee(id: Int, salary: Double, hoursWorked: Int, specialization: String) {
-        for (employee in employees) {
-            if (employee.id == id) {
-                employee.specialization = specialization
-                employee.hoursWorked = hoursWorked
-                employee.salary = salary
-            }
+        employees.find { it.id == id }?.apply {
+            this.specialization = specialization
+            this.hoursWorked = hoursWorked
+            this.salary = salary
         }
     }
 

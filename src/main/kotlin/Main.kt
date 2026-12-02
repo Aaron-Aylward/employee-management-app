@@ -85,16 +85,17 @@ fun runMenu() {
 }
 
 fun addEmployee() {
-    var validEmail: Boolean = false
+    var validEmail = false
 
-    print("Employee Id:")
-    val id = readNextInt()
     print("First Name:")
     val firstName = readNextString()
+
     print("Last Name:")
     val lastName = readNextString()
+
     print("Email:")
     var email = readNextString()
+
     while (!validEmail) {
         if (email.contains("@") && email.contains(".")) {
             validEmail = true
@@ -104,16 +105,20 @@ fun addEmployee() {
             email = readNextString()
         }
     }
+
     print("Specialisation:")
     val specialization = readNextString()
+
     print("Salary:")
     val salary = readNextDouble()
+
     print("Hours:")
     val hours = readNextInt()
+
     val onLeave = false
 
-    employeeService.addEmployee(Employee(id, firstName, lastName, email, specialization, salary, onLeave, hours))
-    print("Employee Added")
+    employeeService.addEmployee(Employee(0, firstName, lastName, email, specialization, salary, onLeave, hours))
+    println("Employee Added")
 }
 
 fun deleteEmployee() {
@@ -157,19 +162,23 @@ fun calculatePay() {
 }
 
 fun addProject() {
-    print("Project Id:")
-    val id: Int = readNextInt()
     print("Project Name:")
-    val name: String = readNextString()
+    val name = readNextString()
+
     print("Project Description:")
-    val description: String = readNextString()
+    val description = readNextString()
+
     val active = true
     val completed = false
-    print("Estimated completion time (in months):")
-    val estCompleteTime: Double = readNextDouble()
 
-    projectService.addProject(Project(id, name, description, active, completed, estCompleteTime))
-    print("Project Added")
+    print("Estimated completion time (in months):")
+    val estCompleteTime = readNextDouble()
+
+    projectService.addProject(
+        Project(0, name, description, active, completed, estCompleteTime)
+    )
+
+    println("Project Added")
 }
 
 fun deleteProject() {
@@ -240,11 +249,11 @@ fun calculateCompletionTime() {
     print("Project ID to calculate:")
     val projectId = readNextInt()
 
-    val projectTime: Double = projectService.getCompletionTime(projectId)
-    val assignmentTime: Double = assignmentService.calculateCompletionTime(projectId) ?: 0.0
+    val projectTime = projectService.getCompletionTime(projectId)
+    val assignmentTime = assignmentService.calculateCompletionTime(projectId)
 
-    if (assignmentTime > 0.0) {
-        val result: Double = projectTime / assignmentTime
+    if (assignmentTime > 0) {
+        val result = projectTime / assignmentTime
         println("Estimated completion time: $result months")
     } else {
         println("No employees assigned to this project.")
