@@ -1,5 +1,6 @@
 package service
 
+import calculateCompletionTime
 import model.Project
 import persistence.Serializer
 
@@ -24,6 +25,11 @@ class ProjectService (serializerType: Serializer, ) {
         return projects.toString()
     }
 
+    fun getCompletionTime(id: Int): Double {
+        val project = projects.find { it.projectId == id }
+        return project?.estCompleteTime ?: -1.0
+    }
+
     fun deleteProject(id: Int): Boolean = projects.removeIf { it.projectId == id }
 
     fun deleteNoLambda(id: Int): Boolean {
@@ -38,11 +44,11 @@ class ProjectService (serializerType: Serializer, ) {
 
     fun toggleActive(id: Int): Boolean {
         for (project in projects) {
-            if (project.projectId == id && project.active == true) {
+            if (project.projectId == id && project.active) {
                 project.active = false
                 print("Project is now inactive")
                 return true
-            } else if (project.projectId == id && project.active == false) {
+            } else if (project.projectId == id) {
                 project.active = true
                 print("Project is now active")
                 return true
@@ -54,7 +60,7 @@ class ProjectService (serializerType: Serializer, ) {
 
     fun completeProject(id: Int): Boolean {
         for (projects in projects) {
-            if (projects.projectId == id && projects.complete == false) {
+            if (projects.projectId == id && !projects.complete) {
                 projects.complete = true
                 print("Project is now complete")
                 return true

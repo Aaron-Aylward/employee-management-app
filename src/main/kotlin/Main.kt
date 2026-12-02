@@ -8,7 +8,6 @@ import utils.readNextString
 import utils.readNextInt
 import utils.readNextDouble
 import persistence.XMLSerializer
-import utils.readNextBoolean
 import java.io.File
 
 class Main {}
@@ -16,14 +15,18 @@ class Main {}
 val employeeService = EmployeeService(XMLSerializer(File("employees.xml")))
 val projectService = ProjectService(XMLSerializer(File("projects.xml")))
 val assignmentService = ProjectAssignmentService(XMLSerializer(File("assignments.xml")))
+private val logger = KotlinLogging.logger {}
+
 
 fun main() {
+    logger.info { "Starting" }
     runMenu()
 }
 
 fun mainMenu():Int {
-    print(
+    println(
         """
+         
         > ----------------------------------
         > | Employee Management App         |
         > ----------------------------------
@@ -31,14 +34,18 @@ fun mainMenu():Int {
         > | 1) Add Employee                 |
         > | 2) Remove Employee              |
         > | 3) List Employees               |
-        > | 4) Toggle Leave                 |
-        > | 5) Add Project                  |
-        > | 6) Remove Project               |
-        > | 7) List Projects                |
-        > | 8) Toggle Activity              |
-        > | 9) Mark Project Complete        |
-        > | 10) Add Employee to Project     |
-        > | 11) List All Project Assignments|
+        > | 4) Update Employee              |
+        > | 5) Toggle Leave                 |
+        > | 6) Calculate Pay                |
+        > | 7) Add Project                  |
+        > | 8) Remove Project               |
+        > | 9) List Projects                |
+        > | 10) Toggle Activity             |
+        > | 11) Mark Project Complete       |
+        > | 12) Add Employee to Project     |
+        > | 13) List All Project Assignments|
+        > | 14) Remove Employee From Project|
+        > | 15) Calculate Completion Time   |
         > -----------------------------------
         > | 98) Save                        |
         > | 99) Load                        |
@@ -58,14 +65,19 @@ fun runMenu() {
         1 -> addEmployee()
         2 -> deleteEmployee()
         3 -> listEmployees()
-        4 -> toggleLeave()
-        5 -> addProject()
-        6 -> deleteProject()
-        7 -> listProjects()
-        8 -> toggleActive()
-        9 -> completeProject()
-        10 -> addProjectAssignment()
-        11 -> getProjectAssignments()
+        4 -> updateEmployee()
+        5 -> toggleLeave()
+        6 -> calculatePay()
+        7 -> addProject()
+        8 -> deleteProject()
+        9 -> listProjects()
+        10 -> toggleActive()
+        11 -> completeProject()
+        12 -> addProjectAssignment()
+        13 -> getProjectAssignments()
+        14 -> removeFromProject()
+        15 -> calculateCompletionTime()
+        0 -> logger.info {"Closing App"}
         98 -> save()
         99 -> load()
         }
@@ -73,6 +85,8 @@ fun runMenu() {
 }
 
 fun addEmployee() {
+    var validEmail: Boolean = false
+
     print("Employee Id:")
     val id = readNextInt()
     print("First Name:")
@@ -80,7 +94,16 @@ fun addEmployee() {
     print("Last Name:")
     val lastName = readNextString()
     print("Email:")
-    val email = readNextString()
+    var email = readNextString()
+    while (!validEmail) {
+        if (email.contains("@") && email.contains(".")) {
+            validEmail = true
+        } else {
+            println("Invalid email. Please try again.")
+            print("Email:")
+            email = readNextString()
+        }
+    }
     print("Specialisation:")
     val specialization = readNextString()
     print("Salary:")
@@ -104,6 +127,19 @@ fun deleteEmployee() {
     }
 }
 
+fun updateEmployee() {
+    print("Employee Id to edit:")
+    val employeeId = readNextInt()
+    print("Enter updated specialization:")
+    val specialization = readNextString()
+    print("Enter updated salary:")
+    val salary = readNextDouble()
+    print("Enter updated hours:")
+    val hours = readNextInt()
+    employeeService.updateEmployee(employeeId, salary, hours, specialization)
+    print("Employee Updated")
+}
+
 fun listEmployees() {
     println(employeeService.getEmployees().toString())
 }
@@ -114,6 +150,12 @@ fun toggleLeave () {
     employeeService.toggleLeave(employeeId)
 }
 
+fun calculatePay() {
+    print("Employee Id to calculate:")
+    val employeeId = readNextInt()
+    print(employeeService.calculatePay(employeeId))
+}
+
 fun addProject() {
     print("Project Id:")
     val id: Int = readNextInt()
@@ -121,8 +163,8 @@ fun addProject() {
     val name: String = readNextString()
     print("Project Description:")
     val description: String = readNextString()
-    val active: Boolean = true
-    val completed: Boolean = false
+    val active = true
+    val completed = false
     print("Estimated completion time (in months):")
     val estCompleteTime: Double = readNextDouble()
 
@@ -142,7 +184,19 @@ fun deleteProject() {
 }
 
 fun listProjects() {
-    println(projectService.getProjects().toString())
+    print("""
+        1. List all Employees
+        2. List by specialization
+    """.trimIndent())
+    val input = readNextInt()
+    if (input == 1)  {
+        println(projectService.getProjects().toString())
+    }
+    if (input == 2) {
+        print("Enter text to search:")
+        val search = readNextString()
+        employeeService.getEmployeesBySpecialization(search)
+    }
 }
 
 fun toggleActive() {
@@ -170,7 +224,31 @@ fun addProjectAssignment() {
 fun getProjectAssignments() {
     print("Project Id to get assignments from:")
     val projectId = readNextInt()
-    assignmentService.getProjectAssignment(projectId)
+    println(assignmentService.getProjectAssignment(projectId).toString())
+}
+
+fun removeFromProject() {
+    print("Project to remove an employee from:")
+    val projectId = readNextInt()
+
+    print("Employee Id to remove from project:")
+    val employeeId = readNextInt()
+    assignmentService.removeFromProject(employeeId, projectId)
+}
+
+fun calculateCompletionTime() {
+    print("Project ID to calculate:")
+    val projectId = readNextInt()
+
+    val projectTime: Double = projectService.getCompletionTime(projectId)
+    val assignmentTime: Double = assignmentService.calculateCompletionTime(projectId) ?: 0.0
+
+    if (assignmentTime > 0.0) {
+        val result: Double = projectTime / assignmentTime
+        println("Estimated completion time: $result months")
+    } else {
+        println("No employees assigned to this project.")
+    }
 }
 
 fun save() {
@@ -178,6 +256,7 @@ fun save() {
         employeeService.store()
         projectService.store()
         assignmentService.store()
+        logger.info {"Saved Data"}
     } catch (e: Exception) {
         System.err.println("Error writing to file: $e")
     }
@@ -188,6 +267,7 @@ fun load() {
         employeeService.load()
         projectService.load()
         assignmentService.load()
+        logger.info {"Loaded Data"}
     } catch (e: Exception) {
         System.err.println("Error reading from file: $e")
     }
