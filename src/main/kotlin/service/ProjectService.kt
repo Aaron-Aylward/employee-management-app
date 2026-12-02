@@ -4,11 +4,11 @@ import calculateCompletionTime
 import model.Project
 import persistence.Serializer
 
-
-class ProjectService (serializerType: Serializer, ) {
-
+class ProjectService(
+    serializerType: Serializer,
+) {
     private var serializer: Serializer = serializerType
-    private var projects =ArrayList<Project>()
+    private var projects = ArrayList<Project>()
     private var lastId: Int = 0
 
     private fun getId(): Int = lastId++
@@ -21,9 +21,7 @@ class ProjectService (serializerType: Serializer, ) {
 
     fun getProjects(): List<Project> = projects
 
-    fun projectsToString(): String {
-        return projects.toString()
-    }
+    fun projectsToString(): String = projects.toString()
 
     fun getCompletionTime(id: Int): Double {
         val project = projects.find { it.projectId == id }
@@ -42,7 +40,6 @@ class ProjectService (serializerType: Serializer, ) {
             }
             true
         } ?: false
-
 
     fun completeProject(id: Int): Boolean =
         projects.find { it.projectId == id && !it.complete }?.let {

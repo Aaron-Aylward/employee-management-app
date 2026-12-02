@@ -1,17 +1,26 @@
 package service
 
-import persistence.Serializer
 import model.ProjectAssignment
+import persistence.Serializer
 
-class ProjectAssignmentService (serializerType: Serializer) {
+class ProjectAssignmentService(
+    serializerType: Serializer,
+) {
     private var serializer: Serializer = serializerType
     private var projectAssignment = ArrayList<ProjectAssignment>()
 
-    fun assignProject( employeeId: Int, projectId: Int): Boolean {
-        if(projectAssignment.any { it.employeeId == employeeId && it.projectId == projectId }) {
+    fun assignProject(
+        employeeId: Int,
+        projectId: Int,
+    ): Boolean {
+        if (projectAssignment.any {
+                it.employeeId == employeeId && it.projectId == projectId
+            }
+        ) {
             return false
         }
-        projectAssignment.add(ProjectAssignment(employeeId, projectId))
+
+        projectAssignment.add(ProjectAssignment(projectId, employeeId))
         return true
     }
 
@@ -20,18 +29,21 @@ class ProjectAssignmentService (serializerType: Serializer) {
             .filter { it.projectId == projectId }
             .map { it.employeeId }
 
-    fun removeFromProject(employeeId: Int, projectId: Int): Boolean {
-        val removed = projectAssignment.removeIf {
-            it.employeeId == employeeId && it.projectId == projectId
-        }
+    fun removeFromProject(
+        employeeId: Int,
+        projectId: Int,
+    ): Boolean {
+        val removed =
+            projectAssignment.removeIf {
+                it.employeeId == employeeId && it.projectId == projectId
+            }
 
         println(if (removed) "Employee Removed Successfully" else "Project or employee was not found")
 
         return removed
     }
 
-    fun calculateCompletionTime(id: Int): Int =
-        projectAssignment.count { it.projectId == id }
+    fun calculateCompletionTime(id: Int): Int = projectAssignment.count { it.projectId == id }
 
     fun load() {
         val array = serializer.read(Array<ProjectAssignment>::class.java)

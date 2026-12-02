@@ -1,15 +1,15 @@
 package utils
 
 fun readNextInt(prompt: String = ""): Int {
-    while (true){
-    print(prompt)
+    while (true) {
+        print(prompt)
 
-    val value = readln().trim().toIntOrNull()
-    if (value != null) {
-        return value
+        val value = readln().trim().toIntOrNull()
+        if (value != null) {
+            return value
+        }
+        println("Please enter a valid integer")
     }
-    println("Please enter a valid integer")
-}
 }
 
 fun readNextString(prompt: String = ""): String {
@@ -18,7 +18,7 @@ fun readNextString(prompt: String = ""): String {
 }
 
 fun readNextDouble(prompt: String = ""): Double {
-    while (true){
+    while (true) {
         print(prompt)
 
         val value = readln().trim().toDoubleOrNull()

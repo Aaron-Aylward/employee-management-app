@@ -8,11 +8,8 @@ data class Employee(
     var specialization: String,
     var salary: Double,
     var onLeave: Boolean,
-    var hoursWorked: Int
-)
-
-{
-    override fun toString(): String {
-        return "Employee(id=$id, firstName='$firstName', lastName='$lastName', email='$email', specialization='$specialization')"
-    }
+    var hoursWorked: Int,
+) {
+    override fun toString(): String =
+        "Employee(id=$id, firstName='$firstName', lastName='$lastName', email='$email', specialization='$specialization', salary=$salary, onLeave=$onLeave, hoursWorked=$hoursWorked)"
 }
