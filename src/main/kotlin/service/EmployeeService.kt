@@ -1,11 +1,12 @@
 package service
 
-import persistence.Serializer
 import model.Employee
+import persistence.Serializer
 
-class EmployeeService (serializerType: Serializer, ) {
+class EmployeeService(
+    serializerType: Serializer,
+) {
     private var serializer: Serializer = serializerType
-
 
     private var employees = ArrayList<Employee>()
 
@@ -20,11 +21,14 @@ class EmployeeService (serializerType: Serializer, ) {
 
     fun getEmployees(): List<Employee> = employees
 
-    fun employeesToString(): String =  employees.toString()
+    fun employeesToString(): String = employees.toString()
 
     fun deleteEmployee(id: Int): Boolean = employees.removeIf { it.id == id }
 
-    fun getEmployeesBySpecialization(specialization: String) = employees.filter { it.specialization.contains(specialization, ignoreCase = true) }
+    fun getEmployeesBySpecialization(specialization: String) =
+        employees.filter {
+            it.specialization.contains(specialization, ignoreCase = true)
+        }
 
     fun calculatePay(id: Int): String =
         employees.find { it.id == id }?.let {
@@ -44,7 +48,12 @@ class EmployeeService (serializerType: Serializer, ) {
             true
         } ?: false
 
-    fun updateEmployee(id: Int, salary: Double, hoursWorked: Int, specialization: String) {
+    fun updateEmployee(
+        id: Int,
+        salary: Double,
+        hoursWorked: Int,
+        specialization: String,
+    ) {
         employees.find { it.id == id }?.apply {
             this.specialization = specialization
             this.hoursWorked = hoursWorked

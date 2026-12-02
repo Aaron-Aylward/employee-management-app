@@ -1,6 +1,6 @@
 package model
 
 data class ProjectAssignment(
-    var projectId:Int,
-    var employeeId:Int
+    var projectId: Int,
+    var employeeId: Int,
 )

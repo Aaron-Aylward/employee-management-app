@@ -1,29 +1,28 @@
 import io.github.oshai.kotlinlogging.KotlinLogging
 import model.Employee
 import model.Project
-import service.ProjectService
+import persistence.XMLSerializer
 import service.EmployeeService
 import service.ProjectAssignmentService
-import utils.readNextString
-import utils.readNextInt
+import service.ProjectService
 import utils.readNextDouble
-import persistence.XMLSerializer
+import utils.readNextInt
+import utils.readNextString
 import java.io.File
 
-class Main {}
+class Main
 
 val employeeService = EmployeeService(XMLSerializer(File("employees.xml")))
 val projectService = ProjectService(XMLSerializer(File("projects.xml")))
 val assignmentService = ProjectAssignmentService(XMLSerializer(File("assignments.xml")))
 private val logger = KotlinLogging.logger {}
 
-
 fun main() {
     logger.info { "Starting" }
     runMenu()
 }
 
-fun mainMenu():Int {
+fun mainMenu(): Int {
     println(
         """
          
@@ -52,7 +51,7 @@ fun mainMenu():Int {
         > -----------------------------------
         > | 0) Exit                         |
         > -----------------------------------
-        """.trimMargin(">")
+        """.trimMargin(">"),
     )
     return readNextInt("==> ")
 }
@@ -62,24 +61,24 @@ fun runMenu() {
     do {
         input = mainMenu()
         when (input) {
-        1 -> addEmployee()
-        2 -> deleteEmployee()
-        3 -> listEmployees()
-        4 -> updateEmployee()
-        5 -> toggleLeave()
-        6 -> calculatePay()
-        7 -> addProject()
-        8 -> deleteProject()
-        9 -> listProjects()
-        10 -> toggleActive()
-        11 -> completeProject()
-        12 -> addProjectAssignment()
-        13 -> getProjectAssignments()
-        14 -> removeFromProject()
-        15 -> calculateCompletionTime()
-        0 -> logger.info {"Closing App"}
-        98 -> save()
-        99 -> load()
+            1 -> addEmployee()
+            2 -> deleteEmployee()
+            3 -> listEmployees()
+            4 -> updateEmployee()
+            5 -> toggleLeave()
+            6 -> calculatePay()
+            7 -> addProject()
+            8 -> deleteProject()
+            9 -> listProjects()
+            10 -> toggleActive()
+            11 -> completeProject()
+            12 -> addProjectAssignment()
+            13 -> getProjectAssignments()
+            14 -> removeFromProject()
+            15 -> calculateCompletionTime()
+            0 -> logger.info { "Closing App" }
+            98 -> save()
+            99 -> load()
         }
     } while (input != 0)
 }
@@ -146,10 +145,10 @@ fun updateEmployee() {
 }
 
 fun listEmployees() {
-    println(employeeService.getEmployees().toString())
+    println(employeeService.employeesToString())
 }
 
-fun toggleLeave () {
+fun toggleLeave() {
     print("Employee Id to toggle:")
     val employeeId = readNextInt()
     employeeService.toggleLeave(employeeId)
@@ -175,7 +174,7 @@ fun addProject() {
     val estCompleteTime = readNextDouble()
 
     projectService.addProject(
-        Project(0, name, description, active, completed, estCompleteTime)
+        Project(0, name, description, active, completed, estCompleteTime),
     )
 
     println("Project Added")
@@ -193,13 +192,15 @@ fun deleteProject() {
 }
 
 fun listProjects() {
-    print("""
+    print(
+        """
         1. List all Employees
         2. List by specialization
-    """.trimIndent())
+        """.trimIndent(),
+    )
     val input = readNextInt()
-    if (input == 1)  {
-        println(projectService.getProjects().toString())
+    if (input == 1) {
+        println(projectService.projectsToString())
     }
     if (input == 2) {
         print("Enter text to search:")
@@ -265,7 +266,7 @@ fun save() {
         employeeService.store()
         projectService.store()
         assignmentService.store()
-        logger.info {"Saved Data"}
+        logger.info { "Saved Data" }
     } catch (e: Exception) {
         System.err.println("Error writing to file: $e")
     }
@@ -276,7 +277,7 @@ fun load() {
         employeeService.load()
         projectService.load()
         assignmentService.load()
-        logger.info {"Loaded Data"}
+        logger.info { "Loaded Data" }
     } catch (e: Exception) {
         System.err.println("Error reading from file: $e")
     }
