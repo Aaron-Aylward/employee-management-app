@@ -1,3 +1,4 @@
+
 import io.github.oshai.kotlinlogging.KotlinLogging
 import model.Employee
 import model.Project
@@ -10,6 +11,12 @@ import utils.readNextInt
 import utils.readNextString
 import java.io.File
 
+/**
+ * Main class for the Employee Management App.
+ *
+ * Initialises the employee, project, and project assignment services
+ * using XML serializers to manage persistent data.
+ */
 class Main
 
 val employeeService = EmployeeService(XMLSerializer(File("employees.xml")))
@@ -17,11 +24,24 @@ val projectService = ProjectService(XMLSerializer(File("projects.xml")))
 val assignmentService = ProjectAssignmentService(XMLSerializer(File("assignments.xml")))
 private val logger = KotlinLogging.logger {}
 
+/**
+ * Starts the application.
+ *
+ * Logs the application startup and launches the main menu.
+ */
 fun main() {
     logger.info { "Starting" }
     runMenu()
 }
 
+/**
+ * Displays the main menu and retrieves the user's selection.
+ *
+ * Provides access to employee management, project management,
+ * project assignments, and data persistence operations.
+ *
+ * @return The menu option selected by the user.
+ */
 fun mainMenu(): Int {
     println(
         """
@@ -56,6 +76,13 @@ fun mainMenu(): Int {
     return readNextInt("==> ")
 }
 
+/**
+ * Runs the main application menu.
+ *
+ * Repeatedly displays the menu and runs the corresponding function
+ * based on the user's selection. Continues running until the user chooses
+ * to exit the program.
+ */
 fun runMenu() {
     var input: Int
     do {
@@ -83,6 +110,13 @@ fun runMenu() {
     } while (input != 0)
 }
 
+/**
+ * Adds a new employee to the application.
+ *
+ * Collects the employee's personal details, validates their email address,
+ * and retrieves their specialisation, salary, and working hours before
+ * adding them to the employee service. ID is generated automatically.
+ */
 fun addEmployee() {
     var validEmail = false
 
@@ -120,6 +154,11 @@ fun addEmployee() {
     println("Employee Added")
 }
 
+/**
+ * Deletes an employee using their unique ID.
+ *
+ * Displays a message indicating whether the employee was successfully deleted.
+ */
 fun deleteEmployee() {
     print("Employee Id to delete:")
     val employeeId = readNextInt()
@@ -131,6 +170,12 @@ fun deleteEmployee() {
     }
 }
 
+/**
+ * Updates an existing employee's details.
+ *
+ * Collects the employee's ID, updated specialisation, salary, and working hours
+ * before passing the changes to the employee service.
+ */
 fun updateEmployee() {
     print("Employee Id to edit:")
     val employeeId = readNextInt()
@@ -144,22 +189,60 @@ fun updateEmployee() {
     print("Employee Updated")
 }
 
+/**
+ *Displays employees or allows the user to search employees by specialisation.
+ *
+ * Provides the option to display all employees or search for employees
+ * using a case-insensitive specialisation search.
+ */
 fun listEmployees() {
-    println(employeeService.employeesToString())
+    print(
+        """
+        1. List all Employees
+        2. List by specialization
+        """.trimIndent(),
+    )
+    val input = readNextInt()
+    if (input == 1) {
+        println(employeeService.employeesToString())
+    }
+    if (input == 2) {
+        print("Enter text to search:")
+        val search = readNextString()
+        employeeService.getEmployeesBySpecialization(search)
+    }
 }
 
+/**
+ * Toggles an employee's leave status.
+ *
+ * Retrieves the employee's ID and passes it to the employee service
+ * to change their current leave status.
+ */
 fun toggleLeave() {
     print("Employee Id to toggle:")
     val employeeId = readNextInt()
     employeeService.toggleLeave(employeeId)
 }
 
+/**
+ * Calculates and displays an employee's pay.
+ *
+ * Retrieves the employee's ID and displays their calculated pay
+ * using the employee service.
+ */
 fun calculatePay() {
     print("Employee Id to calculate:")
     val employeeId = readNextInt()
     print(employeeService.calculatePay(employeeId))
 }
 
+/**
+ * Adds a new project to the application.
+ *
+ * Collects the project name, description, and estimated completion time
+ * before adding it to the project service. ID is generated automatically.
+ */
 fun addProject() {
     print("Project Name:")
     val name = readNextString()
@@ -180,6 +263,11 @@ fun addProject() {
     println("Project Added")
 }
 
+/**
+ * Deletes a project using its unique ID.
+ *
+ * Displays a message indicating whether the project was successfully deleted.
+ */
 fun deleteProject() {
     print("Project Id to delete:")
     val projectId = readNextInt()
@@ -191,36 +279,43 @@ fun deleteProject() {
     }
 }
 
+/**
+ * Displays all projects
+ */
 fun listProjects() {
-    print(
-        """
-        1. List all Employees
-        2. List by specialization
-        """.trimIndent(),
-    )
-    val input = readNextInt()
-    if (input == 1) {
-        println(projectService.projectsToString())
-    }
-    if (input == 2) {
-        print("Enter text to search:")
-        val search = readNextString()
-        employeeService.getEmployeesBySpecialization(search)
-    }
+    println(projectService.projectsToString())
 }
 
+/**
+ * Toggles a project's active status.
+ *
+ * Retrieves the project's ID and passes it to the project service
+ * to change its current active status.
+ */
 fun toggleActive() {
     print("Project to activate/deactivate:")
     val projectId = readNextInt()
     projectService.toggleActive(projectId)
 }
 
+/**
+ * Marks a project as complete.
+ *
+ * Retrieves the project's ID and passes it to the project service
+ * to update its completion status.
+ */
 fun completeProject() {
     print("Project Id to complete:")
     val projectId = readNextInt()
     projectService.completeProject(projectId)
 }
 
+/**
+ * Assigns an employee to a project.
+ *
+ * Retrieves the project and employee IDs before passing them
+ * to the project assignment service.
+ */
 fun addProjectAssignment() {
     print("Project Id to add assignment:")
     val projectId = readNextInt()
@@ -231,12 +326,23 @@ fun addProjectAssignment() {
     print("Employee Assigned to Project successfully")
 }
 
+/**
+ * Displays all employees assigned to a specific project.
+ *
+ * @see ProjectAssignmentService.getProjectAssignment
+ */
 fun getProjectAssignments() {
     print("Project Id to get assignments from:")
     val projectId = readNextInt()
     println(assignmentService.getProjectAssignment(projectId).toString())
 }
 
+/**
+ * Removes an employee from a project.
+ *
+ * Retrieves the project and employee IDs before passing them
+ * to the project assignment service.
+ */
 fun removeFromProject() {
     print("Project to remove an employee from:")
     val projectId = readNextInt()
@@ -246,6 +352,13 @@ fun removeFromProject() {
     assignmentService.removeFromProject(employeeId, projectId)
 }
 
+/**
+ * Calculates the estimated completion time of a project.
+ *
+ * Divides the project's estimated completion time by the number of employees
+ * assigned to it. Displays the result in months, provided at least one
+ * employee is assigned to the project.
+ */
 fun calculateCompletionTime() {
     print("Project ID to calculate:")
     val projectId = readNextInt()
@@ -261,6 +374,12 @@ fun calculateCompletionTime() {
     }
 }
 
+/**
+ * Saves the current employee, project, and project assignment data.
+ *
+ * Uses the respective services to serialize the data into XML files.
+ * Logs successful completion or displays an error if saving fails.
+ */
 fun save() {
     try {
         employeeService.store()
@@ -272,6 +391,12 @@ fun save() {
     }
 }
 
+/**
+ * Loads employee, project, and project assignment data from storage.
+ *
+ * Uses the respective services to deserialize the data from XML files.
+ * Logs successful completion or displays an error if loading fails.
+ */
 fun load() {
     try {
         employeeService.load()
