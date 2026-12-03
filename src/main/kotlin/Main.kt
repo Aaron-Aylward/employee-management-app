@@ -196,7 +196,7 @@ fun updateEmployee() {
  * using a case-insensitive specialisation search.
  */
 fun listEmployees() {
-    print(
+    println(
         """
         1. List all Employees
         2. List by specialization
@@ -209,7 +209,7 @@ fun listEmployees() {
     if (input == 2) {
         print("Enter text to search:")
         val search = readNextString()
-        employeeService.getEmployeesBySpecialization(search)
+        println(employeeService.getEmployeesBySpecialization(search))
     }
 }
 

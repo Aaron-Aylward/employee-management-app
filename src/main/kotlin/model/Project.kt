@@ -26,5 +26,5 @@ data class Project(
      * @return A formatted string containing the project's details.
      */
     override fun toString(): String =
-        "Project(projectId=$projectId, name='$name', description='$description', active=$active, complete=$complete, estCompleteTime=$estCompleteTime)"
+        "Project(projectId=$projectId, name='$name', description='$description', active=$active, complete=$complete, estCompleteTime=$estCompleteTime)\n"
 }

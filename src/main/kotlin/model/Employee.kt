@@ -31,5 +31,5 @@ data class Employee(
      * @return A formatted string containing the employee's details.
      */
     override fun toString(): String =
-        "Employee(id=$id, firstName='$firstName', lastName='$lastName', email='$email', specialization='$specialization', salary=$salary, onLeave=$onLeave, hoursWorked=$hoursWorked)"
+        "Employee(id=$id, firstName='$firstName', lastName='$lastName', email='$email', specialization='$specialization', salary=$salary, onLeave=$onLeave, hoursWorked=$hoursWorked)\n"
 }
